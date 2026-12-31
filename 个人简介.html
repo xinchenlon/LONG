@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>龙的个人简介</title>
+<style>
+  :root{
+    --bg:#f4f2ec;
+    --card:#ffffff;
+    --card2:#f7f5ef;
+    --purple:#7c3aed;
+    --lime:#a3e635;
+    --orange:#ff7a2f;
+    --pink:#ff4d8d;
+    --text:#1a1a22;
+    --muted:#6f6f82;
+    --line:rgba(26,26,34,.09);
+    --sans:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:var(--sans);
+    background:
+      radial-gradient(700px 400px at 85% -5%, rgba(124,58,237,.10), transparent 60%),
+      radial-gradient(600px 350px at 5% 30%, rgba(163,230,53,.12), transparent 60%),
+      radial-gradient(600px 400px at 90% 80%, rgba(255,122,47,.10), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.5;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .board{
+    min-height:100vh;width:100%;padding:16px 20px;
+    display:grid;grid-template-columns:repeat(12,1fr);
+    grid-template-rows:auto auto 1fr auto;gap:10px;
+    max-width:1600px;margin:0 auto;
+  }
+
+  .panel-box{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:14px 16px;
+    position:relative;overflow:hidden;
+    box-shadow:0 2px 10px rgba(26,26,34,.04);
+  }
+
+  /* ============ 首屏 ============ */
+  .hero{
+    grid-column:1 / 9;grid-row:1 / 2;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:18px 22px;
+    background:linear-gradient(120deg, rgba(124,58,237,.07), transparent 60%), var(--card);
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;width:fit-content;
+    font-size:11px;font-weight:700;letter-spacing:.5px;
+    color:#3d5a00;background:rgba(163,230,53,.22);
+    border:1px solid rgba(163,230,53,.55);
+    border-radius:999px;padding:4px 11px;margin-bottom:8px;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:#7cbf00;box-shadow:0 0 8px rgba(124,191,0,.6);}
+  .hero h1{
+    font-size:clamp(24px,3.2vw,42px);font-weight:900;line-height:1.12;letter-spacing:-1px;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(90deg,var(--purple),var(--pink),var(--orange));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .sub{margin-top:8px;font-size:13px;color:#55556a;max-width:640px;}
+  .hero .sub b{color:var(--text);}
+  .hero .quote{
+    margin-top:8px;padding:7px 11px;border-left:3px solid var(--purple);
+    background:rgba(124,58,237,.06);border-radius:0 8px 8px 0;
+    font-size:12px;color:#4a4a60;max-width:660px;
+  }
+  .cta{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:6px 15px;border-radius:999px;
+    font-size:11.5px;font-weight:800;text-decoration:none;transition:.25s;
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--lime),var(--orange));color:#1a1a22;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,122,47,.28);}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--purple);color:var(--purple);}
+
+/* ============ 首屏照片 ============ */
+.hero-photo{
+  grid-column:9 / 13;grid-row:1 / 2;padding:0;
+  border:none;                   /* 去掉绿色虚线 */
+  display:flex;align-items:center;justify-content:center;
+  height:399px;
+  background:transparent;
+  color:var(--muted);font-size:11px;letter-spacing:1px;
+  border-radius:14px;position:relative;overflow:hidden;
+}
+.hero-photo img{
+  display:block;
+  max-width:100%;
+  max-height:100%;              /* 不超出盒子高度 */
+  width:auto;
+  height:auto;
+  object-fit:contain;           /* 等比缩放不裁切 */
+}
+  .ph-tip{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;pointer-events:none;
+  }
+  .ph-tip .ico{font-size:22px;}
+  .ph-tip .ln{font-weight:700;color:#3d5a00;font-size:11.5px;}
+  .ph-tip .hint{font-size:9px;opacity:.6;}
+
+  /* ============ 头衔墙 ============ */
+  .titles-box{grid-column:1 / 13;grid-row:2 / 3;display:flex;flex-direction:column;}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:9px;flex-wrap:wrap;}
+  .sec-num{
+    font-size:10px;font-weight:900;color:#1a1a22;
+    background:var(--lime);border-radius:4px;padding:1px 6px;letter-spacing:1px;
+  }
+  .sec-title{font-size:14px;font-weight:900;letter-spacing:-.3px;}
+  .sec-title em{
+    font-style:normal;
+    background:linear-gradient(90deg,var(--purple),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{
+    padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:600;
+    background:var(--card2);border:1px solid var(--line);color:#3a3a48;
+    transition:.25s;cursor:default;
+  }
+  .chip:hover{border-color:var(--lime);color:#3d5a00;background:rgba(163,230,53,.12);transform:translateY(-2px);}
+  .chip.hot{border-color:rgba(255,77,141,.35);color:#b01850;background:rgba(255,77,141,.06);}
+  .chip.hot:hover{border-color:var(--pink);color:#b01850;background:rgba(255,77,141,.12);}
+  .chip.game{border-color:rgba(124,58,237,.35);color:#5b21b6;background:rgba(124,58,237,.06);}
+  .chip.game:hover{border-color:var(--purple);color:#5b21b6;background:rgba(124,58,237,.12);}
+
+  .group-label{
+    font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted);
+    margin:8px 0 4px;display:flex;align-items:center;gap:8px;
+  }
+  .group-label::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  /* ============ 能力 ============ */
+  .ability-box{grid-column:1 / 7;grid-row:3 / 4;display:flex;flex-direction:column;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;}
+  .card{
+    background:var(--card2);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;transition:.25s;position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--purple),var(--pink),var(--orange));opacity:.85;
+  }
+  .card:hover{transform:translateY(-2px);border-color:rgba(124,58,237,.35);box-shadow:0 6px 16px rgba(124,58,237,.1);}
+  .card .ico{font-size:15px;margin-bottom:4px;display:block;}
+  .card h3{font-size:12.5px;font-weight:800;margin-bottom:3px;}
+  .card p{font-size:10.8px;color:var(--muted);line-height:1.5;}
+
+  /* ============ 语录 ============ */
+  .quotes-box{grid-column:7 / 13;grid-row:3 / 4;display:flex;flex-direction:column;}
+  .quotes{display:flex;flex-direction:column;gap:6px;flex:1;overflow:hidden;}
+  .q{
+    background:var(--card2);border:1px solid var(--line);border-radius:8px;
+    padding:8px 10px;font-size:11.5px;color:#3a3a48;
+    border-left:3px solid var(--orange);transition:.25s;
+  }
+  .q:hover{border-left-color:var(--lime);color:var(--text);transform:translateX(2px);}
+
+  /* ============ 底部 ============ */
+  .bottom{
+    grid-column:1 / 13;grid-row:4 / 5;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:14px;flex-wrap:wrap;padding:10px 16px;
+  }
+  .medals{display:flex;flex-wrap:wrap;gap:6px;flex:1;}
+  .medal{
+    display:flex;align-items:center;gap:5px;
+    background:var(--card2);border:1px solid var(--line);
+    border-radius:999px;padding:4px 10px;font-size:10.8px;color:#4a4a60;
+    transition:.25s;white-space:nowrap;
+  }
+  .medal:hover{border-color:var(--orange);color:#b34700;background:rgba(255,122,47,.08);}
+  .medal .m-ico{font-size:12px;}
+
+  .foot{font-size:10.5px;color:var(--muted);text-align:right;line-height:1.5;}
+  .foot .big{
+    font-weight:900;font-size:12px;
+    background:linear-gradient(90deg,var(--purple),var(--pink),var(--orange));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  @media (max-width:1100px){
+    .board{grid-template-columns:repeat(6,1fr);grid-template-rows:auto;min-height:auto;}
+    .hero{grid-column:1 / 7;grid-row:auto;}
+    .hero-photo{grid-column:1 / 7;grid-row:auto;min-height:180px;}
+    .titles-box{grid-column:1 / 7;grid-row:auto;}
+    .ability-box{grid-column:1 / 7;grid-row:auto;}
+    .quotes-box{grid-column:1 / 7;grid-row:auto;}
+    .bottom{grid-column:1 / 7;grid-row:auto;flex-direction:column;align-items:flex-start;}
+    .foot{text-align:left;}
+  }
+  @media (max-width:640px){
+    .cards{grid-template-columns:1fr;}
+    .board{padding:12px;gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="board">
+
+  <header class="panel-box hero">
+    <div class="badge"><span class="dot"></span>服装全链路操盘手 · 世界前500强精神股东 · 英雄池深不见底</div>
+    <h1>我不是在装逼，<br>只是把<span class="grad">真实实力</span>谦逊地展示了一部分。</h1>
+    <p class="sub">
+      <b>6年服装实战</b> · 自主开发ERP · 纸样到出货全链路打通。<br>
+      懂技术、懂计划、懂系统、懂协同——英雄池很深。
+    </p>
+    <div class="quote">“别人做服装靠经验，我做服装也靠经验。”</div>
+    <div class="cta">
+      <a class="btn btn-primary" href="#titles">头衔墙</a>
+      <a class="btn btn-ghost" href="#ability">实战能力</a>
+    </div>
+  </header>
+
+<div class="panel-box hero-photo">
+  <img src="photo.jpg" alt="个人照">
+</div>
+
+  <section class="panel-box titles-box" id="titles">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">头衔墙 · <em>我可以吹，你不能信。</em></h2>
+    </div>
+
+    <div class="group-label">能力系</div>
+    <div class="chips">
+      <span class="chip">服装制造全链路 · 全栈操盘手</span>
+      <span class="chip">从纸样到出货 · 端到端打通者</span>
+      <span class="chip">自主造ERP · 野生系统架构师</span>
+      <span class="chip">定位印花放码 · 实战派</span>
+      <span class="chip">生产计划编排 · 降本增效操盘手</span>
+      <span class="chip">订单交付达成率 · 守门人</span>
+      <span class="chip">内外部协同 · 利益平衡大师</span>
+      <span class="chip">全工艺通关玩家</span>
+      <span class="chip">服装行业6年 · 实战老兵</span>
+    </div>
+
+    <div class="group-label">荣誉系</div>
+    <div class="chips">
+      <span class="chip hot">世界前500强 · 精神股东</span>
+      <span class="chip hot">世界前500强 · 云持股人</span>
+      <span class="chip hot">世界前500强 · 编外荣誉员工</span>
+      <span class="chip hot">世界前500强 · 精神董事会成员</span>
+      <span class="chip hot">世界前500强 · 名誉债权人</span>
+      <span class="chip hot">世界前500强 · 思想上的合伙人</span>
+      <span class="chip hot">世界前500强 · 精神分红对象</span>
+      <span class="chip hot">中华人民共和国共产主义接班人</span>
+    </div>
+
+    <div class="group-label">荣耀系</div>
+    <div class="chips">
+      <span class="chip game">王者荣耀 · 顺风carry逆风网卡</span>
+      <span class="chip game">王者荣耀 · 全英雄皮肤精神拥有者</span>
+      <span class="chip game">王者荣耀 · 野区和平大使</span>
+      <span class="chip game">王者荣耀 · 团战边缘OB艺术家</span>
+      <span class="chip game">王者荣耀 · 460ms延迟体验官</span>
+      <span class="chip game">王者荣耀 · 英雄池比段位深</span>
+      <span class="chip game">王者荣耀 · 阵亡后战术指挥专家</span>
+      <span class="chip game">王者荣耀 ·服务器针对我</span>
+    </div>
+
+    <div class="group-label">生活系</div>
+    <div class="chips">
+      <span class="chip">全球限量版人类样本 · 编号001</span>
+      <span class="chip">国家一级退堂鼓演奏家</span>
+      <span class="chip">摸鱼学 · 奠基人之一</span>
+      <span class="chip">全网最会「下次一定」的人</span>
+      <span class="chip">人类社交礼仪 · 暂时过敏者</span>
+      <span class="chip">已读不回项目 · 个人最佳成绩保持者</span>
+      <span class="chip">「明天开始」项目 · 连续延期纪录保持者</span>
+      <span class="chip">朋友圈三天可见 · 神秘学研究者</span>
+    </div>
+  </section>
+
+  <section class="panel-box ability-box" id="ability">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">实战能力</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="ico">✂️</span>
+        <h3>懂技术</h3>
+        <p>纸样（2年休闲+3年礼服婚纱），印花/电绣/烫钻，定位印花，ET转PSD套码。</p>
+      </div>
+      <div class="card">
+        <span class="ico">📅</span>
+        <h3>懂计划</h3>
+        <p>兵马未动粮草先行，最低成本持续提升订单交付达成率。</p>
+      </div>
+      <div class="card">
+        <span class="ico">🛠️</span>
+        <h3>懂系统</h3>
+        <p>自主开发ERP生产物料控制系统，可按公司模式定制流程。</p>
+      </div>
+      <div class="card">
+        <span class="ico">🤝</span>
+        <h3>懂协同</h3>
+        <p>协调公司客户利益，统筹部门与外协厂，降本增效。</p>
+      </div>
+      <div class="card">
+        <span class="ico">🧰</span>
+        <h3>工具熟练</h3>
+        <p>Excel、ET排唛、聚水潭、服饰好帮手，基础CDR,AI,PS。</p>
+      </div>
+      <div class="card">
+        <span class="ico">🔥</span>
+        <h3>个人特质</h3>
+        <p>能加班，抗压强，学得快，可跨行业。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel-box quotes-box">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">语录</h2>
+    </div>
+    <div class="quotes">
+      <div class="q">不会更糟了，烂到一定程度，怎么走都是向上。</div>
+      <div class="q">配合不了我就摆烂，摆烂不了我就装死。</div>
+      <div class="q">别问，问就是在忙。忙什么？忙着思考怎么不忙。</div>
+      <div class="q">工作里我讲流程，生活里我讲缘分，打游戏里我讲网络。</div>
+      <div class="q">工作使我条理清晰，生活使我原形毕露。</div>
+      <div class="q">我不是懒，我是节能模式常驻用户。</div>
+      <div class="q">英雄池深不见底，段位浅尝辄止。</div>
+    </div>
+  </section>
+
+  <footer class="panel-box bottom">
+    <div class="medals">
+      <div class="medal"><span class="m-ico">🏅</span>从纸样到出货全链路打通</div>
+      <div class="medal"><span class="m-ico">🏅</span>自己写ERP给自己用</div>
+      <div class="medal"><span class="m-ico">🏅</span>订单交付达成率持续提升</div>
+      <div class="medal"><span class="m-ico">🏅</span>世界前500强精神股东</div>
+      <div class="medal"><span class="m-ico">🏅</span>共产主义接班人终身预备役</div>
+      <div class="medal"><span class="m-ico">🎮</span>460ms延迟体验官</div>
+    </div>
+    <div class="foot">
+      <div class="big">“我不是在装逼，只是把真实实力谦逊地展示了一部分。”</div>
+      <div>服装全链路 · 6年实战 · 自主ERP · 世界前500强精神股东</div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
