@@ -60,7 +60,7 @@
     content:"风\A生\A水\A起";
     white-space:pre;
     position:absolute;
-    right:160px;bottom:16px;
+    right:0;bottom:16px;
     font-family:"Zhi Mang Xing","STXingkai","华文行楷",cursive;
     font-size:clamp(44px,5.4vw,84px);
     font-weight:400;
@@ -133,19 +133,15 @@
   .ph-tip .hint{font-size:9px;opacity:.6;}
 
   /* ============ 二维码 ============ */
-  .qr-box{
-    display:flex;flex-direction:column;align-items:center;gap:4px;
-  }
+.qr-box{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  flex:0 0 auto;
+  align-self:flex-end;        /* 原来是 flex-start，改成靠下 */
+}
   #qrcode{
     padding:6px;background:#fff;border:1px solid var(--line);border-radius:8px;
   }
   .qr-label{font-size:10px;color:var(--muted);letter-spacing:1px;}
-
-  .hero-qr{
-    position:absolute;
-    right:16px;bottom:14px;
-    z-index:2;
-  }
 
   /* ============ 头衔墙 ============ */
   .titles-box{grid-column:1 / 13;grid-row:2 / 3;display:flex;flex-direction:column;}
@@ -195,9 +191,20 @@
   .card h3{font-size:12.5px;font-weight:800;margin-bottom:3px;}
   .card p{font-size:10.8px;color:var(--muted);line-height:1.5;}
 
-  /* ============ 语录 ============ */
+  /* ============ 语录 + 二维码 ============ */
   .quotes-box{grid-column:7 / 13;grid-row:3 / 4;display:flex;flex-direction:column;}
-  .quotes{display:flex;flex-direction:column;gap:6px;flex:1;overflow:hidden;}
+  .quotes-wrap{
+    display:flex;
+    gap:10px;
+    flex:1;
+    min-height:0;
+  }
+  .quotes{
+    flex:1;
+    display:flex;flex-direction:column;gap:6px;
+    overflow:hidden;
+    min-width:0;
+  }
   .q{
     background:var(--card2);border:1px solid var(--line);border-radius:8px;
     padding:8px 10px;font-size:11.5px;color:#3a3a48;
@@ -241,9 +248,8 @@
   @media (max-width:640px){
     .cards{grid-template-columns:1fr;}
     .board{padding:12px;gap:8px;}
-    .hero::after{right:120px;}
-    .hero-qr{right:10px;bottom:10px;}
-    #qrcode{transform:scale(.85);transform-origin:bottom right;}
+    .quotes-wrap{flex-direction:column;}
+    .qr-box{align-self:center;flex-direction:row;}
   }
 </style>
 </head>
@@ -262,10 +268,6 @@
     <div class="cta">
       <a class="btn btn-primary" href="#titles">头衔墙</a>
       <a class="btn btn-ghost" href="#ability">实战能力</a>
-    </div>
-    <div class="qr-box hero-qr">
-      <div id="qrcode"></div>
-      <div class="qr-label">扫码跳转个人简介</div>
     </div>
   </header>
 
@@ -373,14 +375,20 @@
       <span class="sec-num">03</span>
       <h2 class="sec-title">语录</h2>
     </div>
-    <div class="quotes">
-      <div class="q">不会更糟了，烂到一定程度，怎么走都是向上。</div>
-      <div class="q">配合不了我就摆烂，摆烂不了我就装死。</div>
-      <div class="q">别问，问就是在忙。忙什么？忙着思考怎么不忙。</div>
-      <div class="q">工作里我讲流程，生活里我讲缘分，打游戏里我讲网络。</div>
-      <div class="q">工作使我条理清晰，生活使我原形毕露。</div>
-      <div class="q">我不是懒，我是节能模式常驻用户。</div>
-      <div class="q">英雄池深不见底，段位浅尝辄止。</div>
+    <div class="quotes-wrap">
+      <div class="quotes">
+        <div class="q">不会更糟了，烂到一定程度，怎么走都是向上。</div>
+        <div class="q">配合不了我就摆烂，摆烂不了我就装死。</div>
+        <div class="q">别问，问就是在忙。忙什么？忙着思考怎么不忙。</div>
+        <div class="q">工作里我讲流程，生活里我讲缘分，打游戏里我讲网络。</div>
+        <div class="q">工作使我条理清晰，生活使我原形毕露。</div>
+        <div class="q">我不是懒，我是节能模式常驻用户。</div>
+        <div class="q">英雄池深不见底，段位浅尝辄止。</div>
+      </div>
+      <div class="qr-box">
+        <div id="qrcode"></div>
+        <div class="qr-label">扫码看简介</div>
+      </div>
     </div>
   </section>
 
