@@ -49,31 +49,31 @@
   }
 
   /* ============ 首屏 ============ */
-.hero{
-  grid-column:1 / 9;grid-row:1 / 2;
-  display:flex;flex-direction:column;justify-content:center;
-  padding:18px 22px;
-  position:relative;          /* 新增 */
-  background:linear-gradient(120deg, rgba(124,58,237,.07), transparent 60%), var(--card);
-}
-.hero::after{
-  content:"风\A生\A水\A起";
-  white-space:pre;
-  position:absolute;
-  right:80px;bottom:16px;
-  font-family:"Zhi Mang Xing","STXingkai","华文行楷",cursive;
-  font-size:clamp(44px,5.4vw,84px);
-  font-weight:400;
-  line-height:1.02;
-  text-align:center;
-  letter-spacing:2px;
-  color:#111111;
-  opacity:.82;
-  transform:rotate(-6deg) skewX(-6deg);
-  text-shadow:2px 2px 0 rgba(124,58,237,.12);
-  pointer-events:none;
-  user-select:none;
-}
+  .hero{
+    grid-column:1 / 9;grid-row:1 / 2;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:18px 22px;
+    position:relative;
+    background:linear-gradient(120deg, rgba(124,58,237,.07), transparent 60%), var(--card);
+  }
+  .hero::after{
+    content:"风\A生\A水\A起";
+    white-space:pre;
+    position:absolute;
+    right:160px;bottom:16px;
+    font-family:"Zhi Mang Xing","STXingkai","华文行楷",cursive;
+    font-size:clamp(44px,5.4vw,84px);
+    font-weight:400;
+    line-height:1.02;
+    text-align:center;
+    letter-spacing:2px;
+    color:#111111;
+    opacity:.82;
+    transform:rotate(-6deg) skewX(-6deg);
+    text-shadow:2px 2px 0 rgba(124,58,237,.12);
+    pointer-events:none;
+    user-select:none;
+  }
   .badge{
     display:inline-flex;align-items:center;gap:7px;width:fit-content;
     font-size:11px;font-weight:700;letter-spacing:.5px;
@@ -106,24 +106,24 @@
   .btn-ghost{border:1px solid var(--line);color:var(--text);}
   .btn-ghost:hover{border-color:var(--purple);color:var(--purple);}
 
-/* ============ 首屏照片 ============ */
-.hero-photo{
-  grid-column:9 / 13;grid-row:1 / 2;padding:0;
-  border:none;                   /* 去掉绿色虚线 */
-  display:flex;align-items:center;justify-content:center;
-  height:399px;
-  background:transparent;
-  color:var(--muted);font-size:11px;letter-spacing:1px;
-  border-radius:14px;position:relative;overflow:hidden;
-}
-.hero-photo img{
-  display:block;
-  max-width:100%;
-  max-height:100%;              /* 不超出盒子高度 */
-  width:auto;
-  height:auto;
-  object-fit:contain;           /* 等比缩放不裁切 */
-}
+  /* ============ 首屏照片 ============ */
+  .hero-photo{
+    grid-column:9 / 13;grid-row:1 / 2;padding:0;
+    border:none;
+    display:flex;align-items:center;justify-content:center;
+    height:399px;
+    background:transparent;
+    color:var(--muted);font-size:11px;letter-spacing:1px;
+    border-radius:14px;position:relative;overflow:hidden;
+  }
+  .hero-photo img{
+    display:block;
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+  }
   .ph-tip{
     position:absolute;inset:0;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:4px;pointer-events:none;
@@ -131,6 +131,21 @@
   .ph-tip .ico{font-size:22px;}
   .ph-tip .ln{font-weight:700;color:#3d5a00;font-size:11.5px;}
   .ph-tip .hint{font-size:9px;opacity:.6;}
+
+  /* ============ 二维码 ============ */
+  .qr-box{
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  #qrcode{
+    padding:6px;background:#fff;border:1px solid var(--line);border-radius:8px;
+  }
+  .qr-label{font-size:10px;color:var(--muted);letter-spacing:1px;}
+
+  .hero-qr{
+    position:absolute;
+    right:16px;bottom:14px;
+    z-index:2;
+  }
 
   /* ============ 头衔墙 ============ */
   .titles-box{grid-column:1 / 13;grid-row:2 / 3;display:flex;flex-direction:column;}
@@ -226,6 +241,9 @@
   @media (max-width:640px){
     .cards{grid-template-columns:1fr;}
     .board{padding:12px;gap:8px;}
+    .hero::after{right:120px;}
+    .hero-qr{right:10px;bottom:10px;}
+    #qrcode{transform:scale(.85);transform-origin:bottom right;}
   }
 </style>
 </head>
@@ -244,6 +262,10 @@
     <div class="cta">
       <a class="btn btn-primary" href="#titles">头衔墙</a>
       <a class="btn btn-ghost" href="#ability">实战能力</a>
+    </div>
+    <div class="qr-box hero-qr">
+      <div id="qrcode"></div>
+      <div class="qr-label">扫码跳转个人简介</div>
     </div>
   </header>
 
@@ -378,6 +400,18 @@
   </footer>
 
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+  new QRCode(document.getElementById("qrcode"), {
+    text: "https://xinchenlon.github.io/LONG/",
+    width: 96,
+    height: 96,
+    colorDark: "#1a1a22",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+</script>
 
 </body>
 </html>
